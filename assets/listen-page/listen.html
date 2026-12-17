@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>听力页</title>
+  <link rel="stylesheet" href="listen.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">听力页</div>
+    <div class="filters">
+      <select id="filter-book"></select>
+      <select id="filter-kind">
+        <option value="全部">全部类型</option>
+        <option value="word">词条</option>
+        <option value="example">例句</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="filter-trans"> 只看有译文</label>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <button id="btn-play-all" class="btn">▶ 播放全部</button>
+    <button id="btn-stop" class="btn ghost" disabled>■ 停止</button>
+    <span class="meta" id="count-text">0 条</span>
+  </section>
+
+  <main id="list" class="list"></main>
+
+  <footer class="foot">
+    纯本地离线运行 · 本地 edge-tts 发音；本地缺音频时回退浏览器语音合成
+  </footer>
+
+  <!-- data.js 由 export_web_data.py 生成，window.DATA 为条目数组 -->
+  <script src="data.js"></script>
+  <script src="listen-app.js"></script>
+</body>
+</html>
