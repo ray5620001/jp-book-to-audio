@@ -124,7 +124,18 @@ python scripts/review_list.py --list work/audio_list.json --index work/index.jso
 
 ## 许可
 
-本项目以 MIT 许可证发布，见 `LICENSE`。第三方依赖（Sudachi 词典、NDLOCR-Lite、edge-tts 等）各自遵循其原有许可与归属。
+本项目以 MIT 许可证发布，见 `LICENSE`。第三方依赖各自遵循其原有许可与归属：
+
+| 依赖 | 用途 | 许可证 | 来源 |
+|---|---|---|---|
+| PyMuPDF（pymupdf） | PDF 渲染页图 | AGPL-3.0 / Artifex 商业许可双轨 | [PyPI](https://pypi.org/project/pymupdf/) |
+| SudachiPy | 日文形态素解析、注音切分 | Apache-2.0 | [GitHub](https://github.com/WorksApplications/sudachi.rs) |
+| sudachidict-core | Sudachi 核心词典 | Apache-2.0 | [GitHub](https://github.com/WorksApplications/SudachiDict) |
+| jaconv | 假名与罗马字转换 | MIT | [GitHub](https://github.com/ikegami-yukino/jaconv) |
+| edge-tts（可选） | 在线 TTS 合成 | LGPL-3.0-only AND MIT | [GitHub](https://github.com/rany2/edge-tts) |
+| NDLOCR-Lite（外部前置） | 扫描页 OCR 底稿 | CC BY 4.0 | 外部源码目录，由 `--ndl-src` 传入 |
+
+> 注意：PyMuPDF 为 AGPL-3.0 与 Artifex 商业许可双轨授权，闭源商业使用需另行取得商业许可。NDLOCR-Lite 不随本仓库分发，其许可证以其源码目录内的 LICENSE 为准。
 
 ## 说明
 
