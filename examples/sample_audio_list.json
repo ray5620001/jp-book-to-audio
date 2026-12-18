@@ -1,0 +1,54 @@
+[
+ {
+  "file": "sample",
+  "kind": "word",
+  "speaker": "",
+  "head": "ほん【本】",
+  "kanji": "本",
+  "plain": "ほん",
+  "kana": "ほん",
+  "trans": "释义：书籍、书本的总称。",
+  "hash": "ee1163b7f6"
+ },
+ {
+  "file": "sample",
+  "kind": "example",
+  "speaker": "A",
+  "head": "ほん【本】",
+  "plain": "日本語の勉強を始めた",
+  "kana": "にほんごのべんきょうを始めた",
+  "trans": "开始学日语。",
+  "hash": "0fe83d57d3"
+ },
+ {
+  "file": "sample",
+  "kind": "example",
+  "speaker": "B",
+  "head": "ほん【本】",
+  "plain": "それは無理だよ",
+  "kana": "それは無理だよ",
+  "trans": "那行不通哦。",
+  "hash": "45e66e36fa"
+ },
+ {
+  "file": "sample",
+  "kind": "word",
+  "speaker": "",
+  "head": "がっこう【学校】",
+  "kanji": "学校",
+  "plain": "がっこう",
+  "kana": "がっこう",
+  "trans": "释义：儿童与青少年接受教育的机构。",
+  "hash": "8d35a34f87"
+ },
+ {
+  "file": "sample",
+  "kind": "example",
+  "speaker": "A",
+  "head": "がっこう【学校】",
+  "plain": "学校まで歩いて通う",
+  "kana": "がっこうまであるいてかよう",
+  "trans": "走路去上学。",
+  "hash": "8d0deeb6e7"
+ }
+]

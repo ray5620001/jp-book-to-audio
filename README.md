@@ -39,6 +39,9 @@ flowchart LR
 ```
 jp-book-to-audio/
 ├── SKILL.md                  # 技能总控说明（流水线 + 脚本速查 + 落地要点）
+├── requirements.txt          # Python 依赖清单
+├── LICENSE                   # MIT 许可证
+├── examples/                 # 最小样例（sample.md + 解析清单 JSON）
 ├── scripts/
 │   ├── render_pdf.py         # PDF → 页图
 │   ├── run_ocr.py            # 批量 OCR 底稿
@@ -58,14 +61,22 @@ jp-book-to-audio/
 
 ## 环境与依赖
 
-- Python 3.12
-- Python 包：`pymupdf`、`sudachipy`、`jaconv`（含 Sudachi 词典）
-- edge-tts（Python 包或独立 exe 均可）
-- OCR 引擎：NDLOCR-Lite 源码目录（路径作为 `--ndl-src` 传入）；换引擎只需替换调用命令
+- Python 3.12+（脚本在 3.13 下实测可运行）。
+- 安装 Python 依赖：
+
+  ```bash
+  pip install -r requirements.txt
+  ```
+
+  包含 `pymupdf`、`sudachipy`、`sudachidict-core`（Sudachi 词典）、`jaconv`。
+- edge-tts：可用 pip 安装 `edge-tts`，或使用独立可执行文件；合成脚本 `--edge` 传入其入口（exe 路径或 PATH 中的命令名）。
+- OCR 引擎：NDLOCR-Lite 源码目录，路径作为 `--ndl-src` 传入；换引擎只需替换调用命令，底稿命名保持 `<页图名>.json`。
+
+> 隐私边界：edge-tts 仅在合成阶段联网调用在线语音服务，词条读音会离开本机；生成后 mp3 留在本地，页面回放离线，未生成音频时回退本机系统日语语音。
 
 ## 快速使用
 
-各脚本参数与判定点详见 `references/pipeline.md`。典型顺序：
+仓库 `examples/` 附一页样例 `sample.md` 与解析后的 `sample_audio_list.json`，可在不准备真实书籍的情况下跑通解析、索引与导出阶段。各脚本参数与判定点详见 `references/pipeline.md`。典型顺序：
 
 ```bash
 # 1. 渲染样张
@@ -100,6 +111,20 @@ python scripts/review_list.py --list work/audio_list.json --index work/index.jso
 - **本地优先、回退兜底**：页面优先播本地 mp3，失败再回退浏览器日语语音；缺音频路径置空。
 - **不改已入库正文**：残留汉字、错位注音、缺译文先进待复核清单，人工抽听后再决定是否修订 md。
 - **体例适配**：`parse_md_list.py` 默认词典体例；语法句型书、会话书、阅读文章书版式不同，解析正则需按实际版式调整（见 `references/pipeline.md`）。
+
+## 定位与相关项目
+
+本技能是一条"扫描日文书 → 离线听力页"的本地流水线：不做在线查词，不绑定 Anki，成品为纯静态离线页面。周边项目各覆盖链条中的一段，定位与成品形态不同：
+
+- **OCR + 离线阅读器**：[kha-white/mokuro](https://github.com/kha-white/mokuro) —— 漫画页图 OCR 生成静态 HTML，配合弹窗词典查词；面向"读"，无逐词条 TTS 与词条/例句入库体例。
+- **沉浸式学习应用**：[Fushi](https://fushi.moe/zh-cn/)、jidoujisho 等 —— 完整应用，点词查词、制卡、Anki 导出；本技能只产出可离线静态页，不内置查词与复习体系。
+- **文本转语音**：[TextToVoicevox](https://alternativeto.net/software/texttovoicevox/about/)、RubiMask 等 —— 整段朗读并导出音频；无条目级 hash 索引、缺音频回退与残留汉字待复核质检。
+- **挖词制卡**：[anki-miner](https://pypi.org/project/anki-miner/)、Yomitan、Ajatt-Tools Japanese 等 —— 终点是 Anki 牌组；本技能终点是静态听力页，不依赖 Anki。
+- **OCR 引擎**：[ndl-lab/ndlocr_cli](https://github.com/ndl-lab/ndlocr_cli) 为上游 OCR 引擎依赖，本技能仅封装其调用，底稿命名保持 `<页图名>.json`。
+
+## 许可
+
+本项目以 MIT 许可证发布，见 `LICENSE`。第三方依赖（Sudachi 词典、NDLOCR-Lite、edge-tts 等）各自遵循其原有许可与归属。
 
 ## 说明
 

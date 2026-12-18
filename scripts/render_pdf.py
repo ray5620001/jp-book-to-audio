@@ -6,8 +6,8 @@
 - 命名 p{04d}.png（从 0 起），与 run_ocr.py 的底稿命名一一对应。
 
 示例：
-    python render_pdf.py --pdf "D:/books/xxx.pdf" --out "D:/work/xxx/pages"
-    python render_pdf.py --pdf xxx.pdf --out pages --dpi 180 --pages 0 1 2
+    python render_pdf.py --pdf ./book.pdf --out ./work/pages
+    python render_pdf.py --pdf book.pdf --out pages --dpi 180 --pages 0 1 2
 """
 import argparse
 from pathlib import Path

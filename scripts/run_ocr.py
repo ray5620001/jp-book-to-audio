@@ -10,7 +10,7 @@
 避免重复调用引擎。
 
 示例：
-    python run_ocr.py --pages pages --draft ocr_draft --ndl-src "D:/ndlocr/src"
+    python run_ocr.py --pages pages --draft ocr_draft --ndl-src /path/to/ndlocr/src
 """
 import argparse
 import os

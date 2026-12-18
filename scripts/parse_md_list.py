@@ -16,7 +16,7 @@ hash(md5(plain)[:10]，稳定可复算)。
 重复 plain 组数，并列出残留汉字条目供复核。
 
 示例：
-    python parse_md_list.py --src "20 词汇/日语口语词典" --out "work/dict_audio.json"
+    python parse_md_list.py --src ./work/book.md --out ./work/audio_list.json
 """
 import argparse
 import hashlib

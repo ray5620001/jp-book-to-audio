@@ -102,7 +102,7 @@
 
 ## 环境与依赖
 
-- Python 3.12；edge-tts 可作为 Python 包或独立 exe 调用。
+- Python 3.12+（3.13 实测可运行）；edge-tts 可作为 Python 包或独立 exe 调用。
 - Python 包：`pymupdf`、`sudachipy`、`jaconv`（含 Sudachi 词典）。
 - OCR：NDLOCR-Lite 源码目录（路径作为 `--ndl-src` 传入）。
 - 全部脚本**不写死盘号与库根**，路径由命令行参数传入；换机后改路径即可复用。

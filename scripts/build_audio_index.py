@@ -8,13 +8,13 @@
   网页回退浏览器语音合成。
 - trans 以清单为准；元数据（head/plain/kana/speaker/head 等）随索引保留。
 
-示例（单音色男声，子目录 dict）：
-    python build_audio_index.py --list work/dict_audio.json --app-root "80 本地应用" \
-        --subdirs male:dict --out "80 本地应用/audio/dict/index.json"
+示例（单音色男声，子目录 book）：
+    python build_audio_index.py --list work/audio_list.json --app-root work \
+        --subdirs male:book --out work/audio/book/index.json
 
-示例（双音色：女声 baodian / 男声 baodian_male）：
-    python build_audio_index.py --list work/baodian_audio.json --app-root "80 本地应用" \
-        --subdirs female:baodian male:baodian_male --out "80 本地应用/audio/baodian/index.json"
+示例（双音色：女声 book_b / 男声 book_b_male）：
+    python build_audio_index.py --list work/audio_list.json --app-root work \
+        --subdirs female:book_b male:book_b_male --out work/audio/book_b/index.json
 """
 import argparse
 import json
@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--list", required=True, dest="list_path", help="清单 JSON")
     ap.add_argument("--app-root", required=True, help="网页/音频根目录（含 audio/）")
     ap.add_argument("--subdirs", nargs="+", required=True,
-                    help="音色字段:音频子目录，如 male:dict；可多项")
+                    help="音色字段:音频子目录，如 male:book；可多项")
     ap.add_argument("--out", required=True, help="index.json 输出路径")
     args = ap.parse_args()
 

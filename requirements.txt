@@ -1,0 +1,9 @@
+# 核心 Python 依赖
+pymupdf>=1.24
+sudachipy>=0.7
+sudachidict-core>=20261015
+jaconv>=0.5
+
+# 可选：edge-tts 也可使用独立 exe，由 synth_tts.py --edge 指定入口；
+# 若用 pip 安装，取消下一行注释：
+# edge-tts>=7.0

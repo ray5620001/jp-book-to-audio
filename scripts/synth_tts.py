@@ -9,8 +9,8 @@
 - 每写一条即落盘索引，进程中断后可直接重跑，非空旧文件自动跳过。
 
 示例：
-    python synth_tts.py --list work/dict_audio.json --audio-dir "80 本地应用/audio/dict" \
-        --index "80 本地应用/audio/dict/index.json" --edge "C:/Python312/Scripts/edge-tts.exe"
+    python synth_tts.py --list work/audio_list.json --audio-dir work/audio/book \
+        --index work/audio/book/index.json --edge edge-tts
     python synth_tts.py ... --limit 20          # 试点前 20 条
     python synth_tts.py ... --file-prefix あ行  # 只合成某分册
 """
@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--list", required=True, dest="list_path")
     ap.add_argument("--audio-dir", required=True)
     ap.add_argument("--index", required=True)
-    ap.add_argument("--edge", required=True, help="edge-tts.exe 路径")
+    ap.add_argument("--edge", required=True, help="edge-tts 可执行入口（exe 路径或 PATH 中的命令名）")
     ap.add_argument("--voice", default="ja-JP-KeitaNeural")
     ap.add_argument("--file-field", default="male", help="索引中写回的路径字段名")
     ap.add_argument("--limit", type=int, default=0)

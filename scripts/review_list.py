@@ -8,9 +8,9 @@
 - 数据以最新清单 JSON 重新过滤，不沿用旧的错位导出。
 
 示例：
-    python review_list.py --list work/dict_audio.json \
-        --index "80 本地应用/audio/dict/index.json" --app-root "80 本地应用" \
-        --out "80 本地应用/review.js" --var REVIEW
+    python review_list.py --list work/audio_list.json \
+        --index work/audio/book/index.json --app-root work \
+        --out work/review.js --var REVIEW
 """
 import argparse
 import json

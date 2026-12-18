@@ -3,3 +3,8 @@ __pycache__/
 *.pyo
 .DS_Store
 Thumbs.db
+
+# 合成产物与工作底稿（可再生，不入库）
+work/
+_work/
+audio/

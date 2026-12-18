@@ -8,9 +8,9 @@
 - 输出为自动生成的内联数据文件，勿手改；重跑本脚本即可再生。
 
 示例：
-    python export_web_data.py --list work/dict_audio.json \
-        --index "80 本地应用/audio/dict/index.json" \
-        --app-root "80 本地应用" --out "80 本地应用/dict.js" --var DICT
+    python export_web_data.py --list work/audio_list.json \
+        --index work/audio/book/index.json \
+        --app-root work --out work/data.js --var DATA
 """
 import argparse
 import json
